@@ -3,6 +3,7 @@
  import { releaseImageResources } from '#lib/image/resource-lifecycle.js';
  import { removeColorPixels } from '#lib/image/remove-color.js';
  import { getBackgroundSamplePoint } from '#lib/image/sample-point.js';
+ import { createManualRemovalMessage } from '#lib/workers/manual-message.js';
 
  type RemovalMode = 'ai' | 'manual';
  type SampleColor = { r: number; g: number; b: number };
@@ -328,12 +329,9 @@
    return;
   }
 
-  pendingManualKey = [manualColor.r, manualColor.g, manualColor.b, tolerance].join(':');
-  beginProcessing({
-   type: 'process-manual',
-   color: manualColor,
-   tolerance
-  });
+  const message = createManualRemovalMessage(manualColor, tolerance);
+  pendingManualKey = [message.color.r, message.color.g, message.color.b, message.tolerance].join(':');
+  beginProcessing(message);
  }
 
  function dragEnter(event: DragEvent) {

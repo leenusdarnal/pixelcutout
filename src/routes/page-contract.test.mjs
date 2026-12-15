@@ -60,3 +60,9 @@ test('privacy copy distinguishes local image pixels from model downloads', () =>
   assert.match(page, /Image pixels are processed in your browser, never uploaded/);
   assert.match(page, /downloads its model and runtime after you choose removal/);
 });
+
+test('manual worker handoff copies reactive RGB state into a clone-safe message', () => {
+  assert.match(page, /createManualRemovalMessage\(manualColor, tolerance\)/);
+  assert.match(page, /pendingManualKey = \[message\.color\.r, message\.color\.g, message\.color\.b, message\.tolerance\]/);
+  assert.doesNotMatch(page, /color:\s*manualColor/);
+});
