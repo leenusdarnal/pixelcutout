@@ -417,6 +417,7 @@
 <svelte:window onpaste={paste}/>
 
 <div class="app-shell">
+ <a class="skip-link" href="#main-content">Skip to main content</a>
  <header class="topbar">
   <div class="topbar-inner">
    <a href="/" class="brand" aria-label="PixelCutout home">
@@ -430,7 +431,7 @@
   </div>
  </header>
 
- <main class="page">
+ <main id="main-content" class="page" tabindex="-1">
   <section class="hero">
    <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Private background removal</span>
    <h1>Keep the subject.<br/><span>Lose the background.</span></h1>
@@ -727,6 +728,25 @@
 :global(button:focus-visible), :global(input:focus-visible), :global(a:focus-visible) {
  outline: 3px solid var(--blue-600);
  outline-offset: 3px;
+}
+
+.skip-link {
+ position: fixed;
+ z-index: 100;
+ top: 12px;
+ left: 12px;
+ transform: translateY(-160%);
+ border-radius: 10px;
+ background: var(--ink-900);
+ color: var(--white);
+ padding: 12px 16px;
+ font-size: 14px;
+ font-weight: 700;
+ text-decoration: none;
+ box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+.skip-link:focus {
+ transform: translateY(0);
 }
 .app-shell { min-height: 100vh; background: linear-gradient(180deg, hsl(214 34% 99%) 0%, var(--surface) 440px); }
 .topbar { height: 68px; background: hsl(0 0% 100% / 88%); border-bottom: 1px solid hsl(216 23% 88% / 85%); }
